@@ -147,11 +147,11 @@ The screenshots and demos were captured on the CampusStore Pixel 6 Android 15 vi
 
 | Version | Screenshots | Demo |
 | --- | --- | --- |
-| [Assignment 1](https://github.com/vedanshun05/campusstore-mobile/tree/assignment-1) | [Home](evidence/assignment-1/home.png) · [Search field](evidence/assignment-1/search-input.png) | [Video](evidence/assignment-1/demo.mp4) |
-| [Assignment 2](https://github.com/vedanshun05/campusstore-mobile/tree/assignment-2) | [Category grid](evidence/assignment-2/home.png) · [Search preview](evidence/assignment-2/search-preview.png) | [Video](evidence/assignment-2/demo.mp4) |
-| [Assignment 3](https://github.com/vedanshun05/campusstore-mobile/tree/assignment-3) | [Home](evidence/assignment-3/home.png) · [Category route](evidence/assignment-3/category.png) | [Video](evidence/assignment-3/demo.mp4) |
-| [Assignment 4](https://github.com/vedanshun05/campusstore-mobile/tree/assignment-4) | [Home](evidence/assignment-4/home.png) · [ADD alert](evidence/assignment-4/add-alert.png) | [Video](evidence/assignment-4/demo.mp4) |
-| [Assignment 5](https://github.com/vedanshun05/campusstore-mobile/tree/assignment-5) | [Home](evidence/assignment-5/home.png) · [Product grid](evidence/assignment-5/product-grid.png) | [Video](evidence/assignment-5/demo.mp4) |
+| [Assignment 1](https://github.com/vedanshun05/ReactAssignment/tree/assignment-1) | [Home](evidence/assignment-1/home.png) · [Search field](evidence/assignment-1/search-input.png) | [Video](evidence/assignment-1/demo.mp4) |
+| [Assignment 2](https://github.com/vedanshun05/ReactAssignment/tree/assignment-2) | [Category grid](evidence/assignment-2/home.png) · [Search preview](evidence/assignment-2/search-preview.png) | [Video](evidence/assignment-2/demo.mp4) |
+| [Assignment 3](https://github.com/vedanshun05/ReactAssignment/tree/assignment-3) | [Home](evidence/assignment-3/home.png) · [Category route](evidence/assignment-3/category.png) | [Video](evidence/assignment-3/demo.mp4) |
+| [Assignment 4](https://github.com/vedanshun05/ReactAssignment/tree/assignment-4) | [Home](evidence/assignment-4/home.png) · [ADD alert](evidence/assignment-4/add-alert.png) | [Video](evidence/assignment-4/demo.mp4) |
+| [Assignment 5](https://github.com/vedanshun05/ReactAssignment/tree/assignment-5) | [Home](evidence/assignment-5/home.png) · [Product grid](evidence/assignment-5/product-grid.png) | [Video](evidence/assignment-5/demo.mp4) |
 
 <details>
 <summary>Catalog image credits</summary>

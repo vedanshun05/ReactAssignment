@@ -80,6 +80,10 @@ The original photos use public HTTPS URLs pinned to the Week 2 Git commit. New r
 
 See the [odd product grid](evidence/assignment-10/odd-product-grid.png), [empty category](evidence/assignment-10/empty-category.png), [demo](evidence/assignment-10/demo.mp4), [Expo web checks](evidence/assignment-10/expo-web-checks.txt), and [Android checks](evidence/assignment-10/expo-android-checks.txt). The database, API checks, and Expo demos use a local Supabase development project.
 
+### Hosted development verification
+
+The final Expo app was also verified against the hosted Supabase project `campusstore-dev`. The hosted run checked the catalogue counts, read-only permissions, Postman requests, and all five Expo web category routes. See the [hosted verification report](evidence/hosted-verification.md) for the results.
+
 ## References
 
 - [Assignment brief](https://github.com/mrinal1224/React-Native-2028/blob/main/assignments/2.md) and [Week 3 notes](https://github.com/mrinal1224/React-Native-2028/blob/main/docs-notes/week3.md)

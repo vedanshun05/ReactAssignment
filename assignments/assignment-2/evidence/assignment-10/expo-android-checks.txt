@@ -1,0 +1,4 @@
+PASS: Expo Go SDK 58 on the Pixel 6 Android 35 emulator rendered the live Supabase catalogue.
+PASS: Lecture Supplies and Between-Class Snacks each rendered three matching products. The stack Back button restored Home between categories.
+PASS: ADD opened a native alert titled A5 Ruled Notebook with the message Cart coming soon.
+PASS: Android Explore and Home tabs remained reachable.

@@ -1,8 +1,7 @@
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { colors } from '@/constants/theme';
-import { catalogImages } from '@/data/catalog-images';
-import type { Product } from '@/data/products';
+import type { Product } from '@/types/product';
 
 type ProductCardProps = {
   product: Product;
@@ -13,7 +12,7 @@ export default function ProductCard({ product, onAdd }: ProductCardProps) {
   return (
     <View style={styles.card}>
       <View style={styles.imageFrame}>
-        <Image source={catalogImages[product.image]} style={styles.image} />
+        <Image source={{ uri: product.image }} style={styles.image} />
       </View>
       <View style={styles.info}>
         <Text style={styles.name} numberOfLines={2}>{product.name}</Text>

@@ -1,0 +1,6 @@
+PASS: loading preceded live results, three real product cards rendered, and the odd final card matched a paired card’s width.
+PASS: all five category routes sent server-side category_id filters and rendered only the matching products. Back returned to Home.
+PASS: a real temporary empty category, an unused numeric ID, and a malformed ID showed their expected states.
+PASS: a controlled product request failure showed a distinct error with no stale results.
+PASS: a database rename and a new product appeared on reopening the category. The original row was restored and the test product removed.
+PASS: Home search preview, Clear and the Explore/Home tabs still work.

@@ -40,7 +40,50 @@ The A9 checkpoint looks up the live category by numeric ID. It matches the origi
 
 See [live Home](evidence/assignment-9/live-home.png), the [controlled empty response](evidence/assignment-9/empty-home.png), [demo](evidence/assignment-9/demo.mp4), and [Expo checks](evidence/assignment-9/expo-checks.txt). The test used the local Supabase Data API and a phone-sized Expo web session. A real database rename was visible on remount, then restored.
 
+## Assignment 10 · Live product catalogue
+
+Home opens `category/[id]` in the root Stack. The category route loads its category and the matching products concurrently. It uses `maybeSingle()` for the category and filters products in Supabase by `category_id`. A new route ID starts a fresh load, and results from a route that has closed are ignored. Numeric IDs become strings for navigation and card keys, and prices stay numeric for display.
+
+The category screen distinguishes loading, read failures, unknown IDs, and valid categories without products. The two-column `FlatList` uses a blank layout cell on odd rows to keep card widths equal. The header counts products. ADD shows the selected product’s name and “Cart coming soon.” Home keeps its search preview, Clear, and Home/Explore tabs.
+
+```text
+assignments/assignment-2/
+├── database/          Schema, seed, exercises, grants, and verification SQL
+├── evidence/          Screenshots, demos, and test results
+├── postman/           Read-only API collection
+├── utils/supabase.ts  Expo client configuration
+├── src/
+│   ├── app/           Expo Router Stack, tabs, and category/[id]
+│   ├── components/    Reusable CategoryCard and ProductCard
+│   └── types/         Category and Product models
+└── .env.example       Blank public environment placeholders
+```
+
+### Run the live app
+
+From this folder, use Node.js 22.14 LTS or newer supported by Expo SDK 58. Run `npm ci`, then copy `.env.example` to `.env` and fill it as described in Assignment 9. In your Supabase development project, apply `schema.sql` once, then `seed.sql` and `permissions.sql` in that order. Run `npm start` to open Expo Go, or `npm run android` or `npm run web` for a specific target.
+
+To reproduce the local test, start a Supabase CLI development project with Docker in a separate folder. Apply the same SQL in its Studio SQL Editor. Use the local project URL and publishable key reported by `supabase status`. For an Android emulator, forward the local API port with `adb reverse tcp:54321 tcp:54321` and use `http://127.0.0.1:54321` as the project URL.
+
+The original photos use public HTTPS URLs pinned to the Week 2 Git commit. New rows use temporary raster placeholders labeled with product names. Both image hosts require network access. Change a broken or temporary URL in the database to replace it on the next category load.
+
+### Verification
+
+| Scenario | Observed result |
+| --- | --- |
+| Open all five seeded categories | Each request filters by its generated ID. Each route shows exactly three matching products. |
+| Open an odd-count category | The last card matches the first-row widths, and the header counts three products. |
+| Open an empty category, an unused numeric ID, and a malformed ID | The empty category shows “0 items” and “No products yet.” Unknown and malformed IDs show “Category not found.” |
+| Delay a product read, then simulate a failed read | The loading indicator and the request error appear as separate states. |
+| Rename a product and insert a temporary product in Supabase | Both changes appear on reopening the category. The test restores the original catalogue. |
+| Tap ADD, use Back, change tabs, and use Home search | Android shows a product-specific alert. Back and tabs work, and Home still previews and clears text. |
+
+See the [odd product grid](evidence/assignment-10/odd-product-grid.png), [empty category](evidence/assignment-10/empty-category.png), [demo](evidence/assignment-10/demo.mp4), [Expo web checks](evidence/assignment-10/expo-web-checks.txt), and [Android checks](evidence/assignment-10/expo-android-checks.txt). The database, API checks, and Expo demos use a local Supabase development project.
+
 ## References
 
 - [Assignment brief](https://github.com/mrinal1224/React-Native-2028/blob/main/assignments/2.md) and [Week 3 notes](https://github.com/mrinal1224/React-Native-2028/blob/main/docs-notes/week3.md)
-- [Expo SDK 58](https://docs.expo.dev/versions/v58.0.0/), [React Native 0.88 FlatList](https://reactnative.dev/docs/0.88/flatlist), and [Supabase RLS](https://supabase.com/docs/guides/database/postgres/row-level-security)
+- [Expo SDK 58](https://docs.expo.dev/versions/v58.0.0/), [Expo environment variables](https://docs.expo.dev/guides/environment-variables/), and [Expo Router parameters](https://docs.expo.dev/router/reference/url-parameters/)
+- [React effect cleanup](https://react.dev/reference/react/useEffect#fetching-data-with-effects) and [React Native 0.88 FlatList examples](https://reactnative.dev/docs/0.88/flatlist)
+- [Supabase Data API grants and policies](https://supabase.com/docs/guides/api/securing-your-api), [Supabase API keys](https://supabase.com/docs/guides/getting-started/api-keys), and [Supabase maybeSingle](https://supabase.com/docs/reference/javascript/maybesingle)
+- [Postman Newman collection runner](https://learning.postman.com/docs/reference/newman-cli/command-line-integration-with-newman/)

@@ -2,6 +2,20 @@
 
 CampusStore is a campus essentials catalogue for North Campus · Student Centre. This is the continuation of the [Week 2 app](../assignment-1/README.md) in the [same GitHub repository](https://github.com/vedanshun05/ReactAssignment). Each tag captures the app and database files at that milestone.
 
+## Submission evidence
+
+<img src="evidence/assignment-9/live-home.png" alt="CampusStore Home with categories loaded from Supabase" width="255" /> <img src="evidence/assignment-10/odd-product-grid.png" alt="Lecture Supplies with three products in a two-column grid" width="255" />
+
+| Milestone | Screenshots | Demo | Test results |
+| --- | --- | --- | --- |
+| [6 · Relational schema](https://github.com/vedanshun05/ReactAssignment/tree/assignment-6/assignments/assignment-2) | [Table Editor](evidence/assignment-6/table-editor.png) · [Schema checks](evidence/assignment-6/schema-checks.png) | [MP4, 46 s](evidence/assignment-6/demo.mp4?raw=true) | [PostgreSQL output](evidence/assignment-6/schema-checks.txt) |
+| [7 · Catalogue seed and SQL](https://github.com/vedanshun05/ReactAssignment/tree/assignment-7/assignments/assignment-2) | [Manual insert](evidence/assignment-7/manual-insert.png) · [Query results](evidence/assignment-7/query-results.png) | [MP4, 45 s](evidence/assignment-7/demo.mp4?raw=true) | [SQL output](evidence/assignment-7/query-results.txt) |
+| [8 · Read-only Data API](https://github.com/vedanshun05/ReactAssignment/tree/assignment-8/assignments/assignment-2) | [Database privileges](evidence/assignment-8/database-privileges.png) · [Denied write](evidence/assignment-8/denied-write.png) | [MP4, 47 s](evidence/assignment-8/demo.mp4?raw=true) | [Newman run](evidence/assignment-8/newman-results.txt) · [Redacted API responses](evidence/assignment-8/redacted-api-results.txt) |
+| [9 · Live Home categories](https://github.com/vedanshun05/ReactAssignment/tree/assignment-9/assignments/assignment-2) | [Live Home](evidence/assignment-9/live-home.png) · [Empty Home](evidence/assignment-9/empty-home.png) | [MP4, 39 s](evidence/assignment-9/demo.mp4?raw=true) | [Expo checks](evidence/assignment-9/expo-checks.txt) |
+| [10 · Live products and grid](https://github.com/vedanshun05/ReactAssignment/tree/assignment-10/assignments/assignment-2) | [Odd product grid](evidence/assignment-10/odd-product-grid.png) · [Empty category](evidence/assignment-10/empty-category.png) | [MP4, 35 s](evidence/assignment-10/demo.mp4?raw=true) | [Expo web](evidence/assignment-10/expo-web-checks.txt) · [Android](evidence/assignment-10/expo-android-checks.txt) |
+
+[Evidence index](evidence/README.md) · [Hosted verification report](evidence/hosted-verification.md)
+
 ## Assignment 6 · Relational schema
 
 Apply [schema.sql](database/schema.sql) once in the SQL Editor of your own Supabase development project. In Data API settings, enable the API and expose the `public` schema. Open Table Editor to inspect `category` and `products`. The tables start with row-level security (RLS) enabled and no catalogue privileges for the client roles.

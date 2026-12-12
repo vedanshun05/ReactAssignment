@@ -14,6 +14,14 @@ At this milestone the Expo app still reads the Week 2 local catalogue. To run it
 
 Evidence from the local Supabase CLI development project includes the [Table Editor](evidence/assignment-6/table-editor.png), [constraint checks screenshot](evidence/assignment-6/schema-checks.png), [demo](evidence/assignment-6/demo.mp4), and [PostgreSQL output](evidence/assignment-6/schema-checks.txt). The local Data API configuration exposes the public schema. The existing app passed lint, type checking, and the Expo web search, category and invalid-route checks before the migration.
 
+## Assignment 7 · Campus catalogue and SQL exercises
+
+In Table Editor, choose `public.category`, select **Insert row**, and add **Residence Essentials** with image `https://placehold.co/640x440/E6F1EB/164939.jpg?text=Residence+Essentials`. Leave the generated ID and timestamp at their defaults. Next run [seed.sql](database/seed.sql). The seed adds the other four categories and all 15 products, using category names to look up generated IDs. It also works on a fresh database. The unique names and category/name pairs prevent duplicate rows on a rerun.
+
+Run [queries.sql](database/queries.sql) in SQL Editor. The recorded dataset has five categories with three products apiece. The Lecture Supplies filter returns the notebook, gel pens, and graph paper pad. The case-insensitive bottle search returns three results, and the price filter returns 12 products under ₹100. The left join returns zero for an empty category in a rollback-only test. The targeted update changes only the image of **Graph Paper Pad**. The Expo app still uses the Week 2 catalogue.
+
+See the [manual insert](evidence/assignment-7/manual-insert.png), [query results screenshot](evidence/assignment-7/query-results.png), [demo](evidence/assignment-7/demo.mp4), and [complete SQL output](evidence/assignment-7/query-results.txt), captured on the local Supabase project.
+
 ## References
 
 - [Assignment brief](https://github.com/mrinal1224/React-Native-2028/blob/main/assignments/2.md) and [Week 3 notes](https://github.com/mrinal1224/React-Native-2028/blob/main/docs-notes/week3.md)

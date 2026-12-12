@@ -1,0 +1,148 @@
+Manual Table Editor row
+ id |         name
+----+----------------------
+  5 | Residence Essentials
+(1 row)
+
+
+Batch insert
+BEGIN
+INSERT 0 4
+INSERT 0 15
+COMMIT
+
+Rerun (no duplicates)
+BEGIN
+INSERT 0 0
+INSERT 0 0
+COMMIT
+
+Query exercises
+ id |         name         |                                                                                  image                                                                                  |          created_at
+----+----------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------------------
+  5 | Residence Essentials | https://placehold.co/640x440/E6F1EB/164939.jpg?text=Residence+Essentials                                                                                                | 2026-12-12 06:32:36.626578+00
+  6 | Lecture Supplies     | https://raw.githubusercontent.com/vedanshun05/ReactAssignment/b2a1794894833ae2086ac871e7c9a770f585ab72/assignments/assignment-1/assets/catalog/lecture-supplies.jpg     | 2026-12-12 06:32:37.100231+00
+  7 | Between-Class Snacks | https://raw.githubusercontent.com/vedanshun05/ReactAssignment/b2a1794894833ae2086ac871e7c9a770f585ab72/assignments/assignment-1/assets/catalog/between-class-snacks.jpg | 2026-12-12 06:32:37.100231+00
+  8 | Study Desk           | https://raw.githubusercontent.com/vedanshun05/ReactAssignment/b2a1794894833ae2086ac871e7c9a770f585ab72/assignments/assignment-1/assets/catalog/study-desk.jpg           | 2026-12-12 06:32:37.100231+00
+  9 | Refill Essentials    | https://raw.githubusercontent.com/vedanshun05/ReactAssignment/b2a1794894833ae2086ac871e7c9a770f585ab72/assignments/assignment-1/assets/catalog/refill-essentials.jpg    | 2026-12-12 06:32:37.100231+00
+(5 rows)
+
+ id |            name            |                                                                               image                                                                               |         quantity         | price  | category_id
+----+----------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------+--------------------------+--------+-------------
+  5 | Desk Cable Clips           | https://placehold.co/640x640/E6F1EB/164939.jpg?text=Desk+Cable+Clips                                                                                              | 6 adhesive clips         |  89.00 |           5
+  6 | Removable Wall Hooks       | https://placehold.co/640x640/E6F1EB/164939.jpg?text=Removable+Wall+Hooks                                                                                          | 4 hooks · 1 kg each      |  95.00 |           5
+  7 | Cotton Laundry Bag         | https://placehold.co/640x640/E6F1EB/164939.jpg?text=Cotton+Laundry+Bag                                                                                            | 1 drawstring bag · 35 L  | 179.00 |           5
+  8 | Graph Paper Pad            | https://placehold.co/640x640/E6F1EB/164939.jpg?text=Graph+Paper+Pad                                                                                               | 40 A4 sheets · 5 mm grid |  89.00 |           6
+  9 | Black Gel Pen Set          | https://raw.githubusercontent.com/vedanshun05/ReactAssignment/b2a1794894833ae2086ac871e7c9a770f585ab72/assignments/assignment-1/assets/catalog/gel-pens.jpg       | 3 pens · 0.5 mm          |  65.00 |           6
+ 10 | A5 Ruled Notebook          | https://raw.githubusercontent.com/vedanshun05/ReactAssignment/b2a1794894833ae2086ac871e7c9a770f585ab72/assignments/assignment-1/assets/catalog/ruled-notebook.jpg | 120 pages                |  79.00 |           6
+ 11 | Lemon Electrolyte Sachets  | https://placehold.co/640x640/E6F1EB/164939.jpg?text=Lemon+Electrolyte+Sachets                                                                                     | 3 sachets · 6 g each     |  48.00 |           7
+ 12 | Peanut Chikki Pack         | https://raw.githubusercontent.com/vedanshun05/ReactAssignment/b2a1794894833ae2086ac871e7c9a770f585ab72/assignments/assignment-1/assets/catalog/peanut-chikki.jpg  | 4 pieces · 80 g          |  45.00 |           7
+ 13 | Roasted Chana Cup          | https://raw.githubusercontent.com/vedanshun05/ReactAssignment/b2a1794894833ae2086ac871e7c9a770f585ab72/assignments/assignment-1/assets/catalog/roasted-chana.jpg  | 65 g                     |  35.00 |           7
+ 14 | Foldable Book Stand        | https://placehold.co/640x640/E6F1EB/164939.jpg?text=Foldable+Book+Stand                                                                                           | 1 stand · 6 angles       | 229.00 |           8
+ 15 | Sticky Page Tabs           | https://raw.githubusercontent.com/vedanshun05/ReactAssignment/b2a1794894833ae2086ac871e7c9a770f585ab72/assignments/assignment-1/assets/catalog/sticky-tabs.jpg    | 5 colours                |  59.00 |           8
+ 16 | Ruled Index Cards          | https://raw.githubusercontent.com/vedanshun05/ReactAssignment/b2a1794894833ae2086ac871e7c9a770f585ab72/assignments/assignment-1/assets/catalog/index-cards.jpg    | 50 cards                 |  50.00 |           8
+ 17 | Silicone Bottle Gasket Set | https://placehold.co/640x640/E6F1EB/164939.jpg?text=Silicone+Bottle+Gasket+Set                                                                                    | 2 rings · 44 mm          |  55.00 |           9
+ 18 | Bottle Cleaning Brush      | https://raw.githubusercontent.com/vedanshun05/ReactAssignment/b2a1794894833ae2086ac871e7c9a770f585ab72/assignments/assignment-1/assets/catalog/bottle-brush.jpg   | 1 brush · 27 cm          |  99.00 |           9
+ 19 | Steel Water Bottle         | https://raw.githubusercontent.com/vedanshun05/ReactAssignment/b2a1794894833ae2086ac871e7c9a770f585ab72/assignments/assignment-1/assets/catalog/steel-bottle.jpg   | 650 mL                   | 349.00 |           9
+(15 rows)
+
+ id |       name        |         quantity         | price
+----+-------------------+--------------------------+-------
+ 10 | A5 Ruled Notebook | 120 pages                | 79.00
+  9 | Black Gel Pen Set | 3 pens · 0.5 mm          | 65.00
+  8 | Graph Paper Pad   | 40 A4 sheets · 5 mm grid | 89.00
+(3 rows)
+
+ id |            name            | price
+----+----------------------------+--------
+ 18 | Bottle Cleaning Brush      |  99.00
+ 17 | Silicone Bottle Gasket Set |  55.00
+ 19 | Steel Water Bottle         | 349.00
+(3 rows)
+
+ id |            name            | price
+----+----------------------------+-------
+ 13 | Roasted Chana Cup          | 35.00
+ 12 | Peanut Chikki Pack         | 45.00
+ 11 | Lemon Electrolyte Sachets  | 48.00
+ 16 | Ruled Index Cards          | 50.00
+ 17 | Silicone Bottle Gasket Set | 55.00
+ 15 | Sticky Page Tabs           | 59.00
+  9 | Black Gel Pen Set          | 65.00
+ 10 | A5 Ruled Notebook          | 79.00
+  5 | Desk Cable Clips           | 89.00
+  8 | Graph Paper Pad            | 89.00
+  6 | Removable Wall Hooks       | 95.00
+ 18 | Bottle Cleaning Brush      | 99.00
+(12 rows)
+
+ id |            name            | price
+----+----------------------------+--------
+ 13 | Roasted Chana Cup          |  35.00
+ 12 | Peanut Chikki Pack         |  45.00
+ 11 | Lemon Electrolyte Sachets  |  48.00
+ 16 | Ruled Index Cards          |  50.00
+ 17 | Silicone Bottle Gasket Set |  55.00
+ 15 | Sticky Page Tabs           |  59.00
+  9 | Black Gel Pen Set          |  65.00
+ 10 | A5 Ruled Notebook          |  79.00
+  5 | Desk Cable Clips           |  89.00
+  8 | Graph Paper Pad            |  89.00
+  6 | Removable Wall Hooks       |  95.00
+ 18 | Bottle Cleaning Brush      |  99.00
+  7 | Cotton Laundry Bag         | 179.00
+ 14 | Foldable Book Stand        | 229.00
+ 19 | Steel Water Bottle         | 349.00
+(15 rows)
+
+          product           |       category       | price
+----------------------------+----------------------+--------
+ Lemon Electrolyte Sachets  | Between-Class Snacks |  48.00
+ Peanut Chikki Pack         | Between-Class Snacks |  45.00
+ Roasted Chana Cup          | Between-Class Snacks |  35.00
+ A5 Ruled Notebook          | Lecture Supplies     |  79.00
+ Black Gel Pen Set          | Lecture Supplies     |  65.00
+ Graph Paper Pad            | Lecture Supplies     |  89.00
+ Bottle Cleaning Brush      | Refill Essentials    |  99.00
+ Silicone Bottle Gasket Set | Refill Essentials    |  55.00
+ Steel Water Bottle         | Refill Essentials    | 349.00
+ Cotton Laundry Bag         | Residence Essentials | 179.00
+ Desk Cable Clips           | Residence Essentials |  89.00
+ Removable Wall Hooks       | Residence Essentials |  95.00
+ Foldable Book Stand        | Study Desk           | 229.00
+ Ruled Index Cards          | Study Desk           |  50.00
+ Sticky Page Tabs           | Study Desk           |  59.00
+(15 rows)
+
+         name         | product_count
+----------------------+---------------
+ Between-Class Snacks |             3
+ Lecture Supplies     |             3
+ Refill Essentials    |             3
+ Residence Essentials |             3
+ Study Desk           |             3
+(5 rows)
+
+BEGIN
+ id |      name       |                                image
+----+-----------------+---------------------------------------------------------------------
+  8 | Graph Paper Pad | https://placehold.co/640x640/F3E9D4/164939.jpg?text=Graph+Paper+Pad
+(1 row)
+
+UPDATE 1
+ id |      name       |                                image
+----+-----------------+---------------------------------------------------------------------
+  8 | Graph Paper Pad | https://placehold.co/640x640/F3E9D4/164939.jpg?text=Graph+Paper+Pad
+(1 row)
+
+COMMIT
+
+Zero-product count check
+BEGIN
+INSERT 0 1
+      name      | product_count
+----------------+---------------
+ A7 empty check |             0
+(1 row)
+
+ROLLBACK

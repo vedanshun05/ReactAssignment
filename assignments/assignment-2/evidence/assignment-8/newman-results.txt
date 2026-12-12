@@ -1,0 +1,57 @@
+newman
+
+CampusStore Data API · Assignment 8
+
+→ GET all categories
+  GET http://127.0.0.1:54321/rest/v1/category?select=id,name,image,created_at&order=id.asc [200 OK, 1.64kB, 56ms]
+  ✓  HTTP 200
+  ✓  At least five categories returned
+
+→ GET all products
+  GET http://127.0.0.1:54321/rest/v1/products?select=id,name,category_id,price,quantity,image&order=id.asc [200 OK, 3.9kB, 4ms]
+  ✓  HTTP 200
+  ✓  At least fifteen products returned
+
+→ GET products for a generated category ID
+  GET http://127.0.0.1:54321/rest/v1/products?select=id,name,category_id,price,quantity,image&category_id=eq.5&order=id.asc [200 OK, 1.02kB, 4ms]
+  ✓  HTTP 200
+  ✓  Only products from the requested category
+
+→ GET products under ₹100, cheapest first
+  GET http://127.0.0.1:54321/rest/v1/products?select=id,name,category_id,price,quantity,image&price=lt.100&order=price.asc,id.asc [200 OK, 3.28kB, 4ms]
+  ✓  HTTP 200
+  ✓  All prices are below ₹100 and sorted ascending
+
+→ GET product price before PATCH
+  GET http://127.0.0.1:54321/rest/v1/products?select=id,name,price&id=eq.5 [200 OK, 461B, 4ms]
+  ✓  HTTP 200
+  ✓  One price captured
+
+→ PATCH same price as guest (expect denial)
+  PATCH http://127.0.0.1:54321/rest/v1/products?id=eq.5 [401 Unauthorized, 534B, 7ms]
+  ✓  Guest PATCH denied by database privileges
+
+→ GET same product and verify price unchanged
+  GET http://127.0.0.1:54321/rest/v1/products?select=id,name,price&id=eq.5 [200 OK, 461B, 3ms]
+  ✓  HTTP 200
+  ✓  The price is unchanged
+
+┌─────────────────────────┬──────────────────┬──────────────────┐
+│                         │         executed │           failed │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              iterations │                1 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│                requests │                7 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│            test-scripts │                7 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│      prerequest-scripts │                3 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              assertions │               13 │                0 │
+├─────────────────────────┴──────────────────┴──────────────────┤
+│ total run duration: 178ms                                     │
+├───────────────────────────────────────────────────────────────┤
+│ total data received: 8.3kB (approx)                           │
+├───────────────────────────────────────────────────────────────┤
+│ average response time: 11ms [min: 3ms, max: 56ms, s.d.: 18ms] │
+└───────────────────────────────────────────────────────────────┘

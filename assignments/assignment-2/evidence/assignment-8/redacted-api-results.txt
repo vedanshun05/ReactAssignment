@@ -1,0 +1,35 @@
+GET all categories
+GET /rest/v1/category?select=id,name,image,created_at&order=id.asc
+apikey: [redacted]
+HTTP 200 {"rows":5,"examples":[{"id":5,"name":"Residence Essentials"},{"id":6,"name":"Lecture Supplies"}]}
+
+GET all products
+GET /rest/v1/products?select=id,name,category_id,price,quantity,image&order=id.asc
+apikey: [redacted]
+HTTP 200 {"rows":15,"examples":[{"id":5,"name":"Desk Cable Clips","category_id":5,"price":89},{"id":6,"name":"Removable Wall Hooks","category_id":5,"price":95}]}
+
+GET products for a generated category ID
+GET /rest/v1/products?select=id,name,category_id,price,quantity,image&category_id=eq.5&order=id.asc
+apikey: [redacted]
+HTTP 200 {"rows":3,"examples":[{"id":5,"name":"Desk Cable Clips","category_id":5,"price":89},{"id":6,"name":"Removable Wall Hooks","category_id":5,"price":95}]}
+
+GET products under ₹100, cheapest first
+GET /rest/v1/products?select=id,name,category_id,price,quantity,image&price=lt.100&order=price.asc,id.asc
+apikey: [redacted]
+HTTP 200 {"rows":12,"examples":[{"id":13,"name":"Roasted Chana Cup","category_id":7,"price":35},{"id":12,"name":"Peanut Chikki Pack","category_id":7,"price":45}]}
+
+GET product price before PATCH
+GET /rest/v1/products?select=id,name,price&id=eq.5
+apikey: [redacted]
+HTTP 200 {"rows":1,"examples":[{"id":5,"name":"Desk Cable Clips","price":89}]}
+
+PATCH same price as guest (expect denial)
+PATCH /rest/v1/products?id=eq.5
+apikey: [redacted]
+Body {"price": 89}
+HTTP 401 {"code":"42501","message":"permission denied for table products"}
+
+GET same product and verify price unchanged
+GET /rest/v1/products?select=id,name,price&id=eq.5
+apikey: [redacted]
+HTTP 200 {"rows":1,"examples":[{"id":5,"name":"Desk Cable Clips","price":89}]}

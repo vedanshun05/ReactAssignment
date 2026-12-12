@@ -1,0 +1,13 @@
+   role_name   |   table_name    | can_select | can_insert | can_update | can_delete | rls_enabled
+---------------+-----------------+------------+------------+------------+------------+-------------
+ anon          | public.category | t          | f          | f          | f          | t
+ anon          | public.products | t          | f          | f          | f          | t
+ authenticated | public.category | t          | f          | f          | f          | t
+ authenticated | public.products | t          | f          | f          | f          | t
+(4 rows)
+
+ tablename |       policyname        |        roles         |  cmd   | qual
+-----------+-------------------------+----------------------+--------+------
+ category  | catalogue_category_read | {anon,authenticated} | SELECT | true
+ products  | catalogue_products_read | {anon,authenticated} | SELECT | true
+(2 rows)

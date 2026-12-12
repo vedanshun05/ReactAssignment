@@ -22,6 +22,14 @@ Run [queries.sql](database/queries.sql) in SQL Editor. The recorded dataset has 
 
 See the [manual insert](evidence/assignment-7/manual-insert.png), [query results screenshot](evidence/assignment-7/query-results.png), [demo](evidence/assignment-7/demo.mp4), and [complete SQL output](evidence/assignment-7/query-results.txt), captured on the local Supabase project.
 
+## Assignment 8 · Read-only Data API
+
+Run [permissions.sql](database/permissions.sql) after seeding, then [verify-permissions.sql](database/verify-permissions.sql). Data API exposure makes the `public` schema reachable. Table grants allow `anon` and `authenticated` to select from the two catalogue tables. RLS policies permit reads of the intentionally public rows. The client roles have no insert, update, or delete privileges. The publishable key identifies a public client. The service-role/secret key can bypass RLS, and the database password grants direct database access. Keep both server-side.
+
+Import the [Postman collection](postman/CampusStore.postman_collection.json). In a local Postman environment set `baseUrl` to the development project URL and `publishableKey` to its publishable key. Run the collection in order. It sends the key as `apikey`, finds actual IDs from the responses, and uses the latest price for the no-op PATCH. A final GET verifies the price. Use Postman Collection Runner or Newman. Keep environment values and unredacted exports outside Git.
+
+The local Supabase run passed all 13 assertions across seven requests. The guest PATCH returned HTTP 401 and PostgreSQL code `42501`. Desk Cable Clips still cost ₹89 on the follow-up GET. See the [effective privileges](evidence/assignment-8/database-privileges.png), [denied request](evidence/assignment-8/denied-write.png), [demo](evidence/assignment-8/demo.mp4), [redacted responses](evidence/assignment-8/redacted-api-results.txt), and [Newman output](evidence/assignment-8/newman-results.txt). At this milestone the app still reads the bundled catalogue.
+
 ## References
 
 - [Assignment brief](https://github.com/mrinal1224/React-Native-2028/blob/main/assignments/2.md) and [Week 3 notes](https://github.com/mrinal1224/React-Native-2028/blob/main/docs-notes/week3.md)

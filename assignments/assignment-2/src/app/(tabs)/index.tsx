@@ -1,19 +1,57 @@
 import { useRouter } from 'expo-router';
-import { useState } from 'react';
-import { Image, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import CategoryCard from '@/components/CategoryCard';
 import { colors } from '@/constants/theme';
-import { categories } from '@/data/categories';
-import type { Category } from '@/data/categories';
+import type { Category, CategoryRow } from '@/types/category';
+import { getSupabase } from '../../../utils/supabase';
 
 const brandMark = require('../../../assets/brand/campusstore-mark.png');
+
+type CatalogueState =
+  | { status: 'loading' }
+  | { status: 'error'; message: string }
+  | { status: 'ready'; categories: Category[] };
 
 export default function HomeScreen() {
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState('');
+  const [catalogue, setCatalogue] = useState<CatalogueState>({ status: 'loading' });
   const trimmedSearch = searchQuery.trim();
+
+  useEffect(() => {
+    let active = true;
+
+    async function loadCategories() {
+      try {
+        const { data, error } = await getSupabase()
+          .from('category')
+          .select('id,name,image')
+          .order('id')
+          .overrideTypes<CategoryRow[], { merge: false }>();
+
+        if (error) throw new Error(error.message);
+        if (active) {
+          setCatalogue({
+            status: 'ready',
+            categories: data.map((row) => ({ ...row, id: String(row.id) })),
+          });
+        }
+      } catch (error) {
+        if (active) {
+          setCatalogue({
+            status: 'error',
+            message: error instanceof Error ? error.message : 'Please try opening Home again.',
+          });
+        }
+      }
+    }
+
+    void loadCategories();
+    return () => { active = false; };
+  }, []);
 
   function openCategory(category: Category) {
     router.push({ pathname: '/category/[id]', params: { id: category.id } });
@@ -73,11 +111,28 @@ export default function HomeScreen() {
           <Text style={styles.intro}>
             Browse lecture supplies, quick snacks, study gear, and refill essentials.
           </Text>
-          <View style={styles.categoryGrid}>
-            {categories.map((category) => (
-              <CategoryCard key={category.id} category={category} onPress={openCategory} />
-            ))}
-          </View>
+          {catalogue.status === 'loading' && (
+            <View style={styles.loading}>
+              <ActivityIndicator color={colors.green} />
+              <Text style={styles.intro}>Loading categories…</Text>
+            </View>
+          )}
+          {catalogue.status === 'error' && (
+            <Text accessibilityRole="alert" style={styles.intro}>
+              Could not load categories. {catalogue.message}
+            </Text>
+          )}
+          {catalogue.status === 'ready' && (
+            catalogue.categories.length === 0 ? (
+              <Text style={styles.intro}>No categories yet. Check back for campus essentials.</Text>
+            ) : (
+              <View style={styles.categoryGrid}>
+                {catalogue.categories.map((category) => (
+                  <CategoryCard key={category.id} category={category} onPress={openCategory} />
+                ))}
+              </View>
+            )
+          )}
         </View>
       </ScrollView>
     </SafeAreaView>
@@ -192,6 +247,11 @@ const styles = StyleSheet.create({
   },
   categories: {
     gap: 6,
+  },
+  loading: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
   },
   categoryGrid: {
     flexDirection: 'row',

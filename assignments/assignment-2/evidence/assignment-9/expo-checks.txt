@@ -1,0 +1,5 @@
+PASS: Home showed loading followed by the five categories read from local Supabase.
+PASS: Home search preview, Clear, tabs, Back, and numeric route work. The A9 checkpoint still renders two bundled products for Lecture Supplies.
+PASS: A database category rename appeared after Home remounted. The original image still matched the A9 local products.
+PASS: A controlled empty API response rendered the empty message.
+PASS: A controlled failed request and an Expo start without environment variables displayed distinct readable errors.

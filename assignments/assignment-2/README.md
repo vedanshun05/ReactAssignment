@@ -30,6 +30,16 @@ Import the [Postman collection](postman/CampusStore.postman_collection.json). In
 
 The local Supabase run passed all 13 assertions across seven requests. The guest PATCH returned HTTP 401 and PostgreSQL code `42501`. Desk Cable Clips still cost ₹89 on the follow-up GET. See the [effective privileges](evidence/assignment-8/database-privileges.png), [denied request](evidence/assignment-8/denied-write.png), [demo](evidence/assignment-8/demo.mp4), [redacted responses](evidence/assignment-8/redacted-api-results.txt), and [Newman output](evidence/assignment-8/newman-results.txt). At this milestone the app still reads the bundled catalogue.
 
+## Assignment 9 · Live Home categories
+
+Copy [`.env.example`](.env.example) to `.env`. Set `EXPO_PUBLIC_SUPABASE_URL` to your development project URL and `EXPO_PUBLIC_SUPABASE_KEY` to its `sb_publishable_…` key. Expo inlines both values into app bundles. Restart the development server with `npx expo start --clear` when changing the file. Git ignores `.env` and its variants.
+
+The shared [client](utils/supabase.ts) creates one Supabase instance once needed. Home reads `id,name,image` on mount, keeps loading, failure, empty, and success separate, and guards state updates after unmount. It converts each numeric ID to a navigation string. Home still shows the controlled search preview and Clear button. The existing tabs and cards remain in use.
+
+The A9 checkpoint looks up the live category by numeric ID. It matches the original category name or photo filename to keep the original A5 products during migration. New categories show an empty product list at this checkpoint, and changing both matching fields can break the temporary match. A10 moves products to the backend.
+
+See [live Home](evidence/assignment-9/live-home.png), the [controlled empty response](evidence/assignment-9/empty-home.png), [demo](evidence/assignment-9/demo.mp4), and [Expo checks](evidence/assignment-9/expo-checks.txt). The test used the local Supabase Data API and a phone-sized Expo web session. A real database rename was visible on remount, then restored.
+
 ## References
 
 - [Assignment brief](https://github.com/mrinal1224/React-Native-2028/blob/main/assignments/2.md) and [Week 3 notes](https://github.com/mrinal1224/React-Native-2028/blob/main/docs-notes/week3.md)

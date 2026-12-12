@@ -1,0 +1,16 @@
+BEGIN
+NOTICE:  PASS: generated category IDs are present and distinct
+NOTICE:  PASS: a required category name cannot be null
+NOTICE:  PASS: duplicate category names are rejected
+NOTICE:  PASS: negative prices are rejected
+NOTICE:  PASS: a product requires a category
+NOTICE:  PASS: an unknown category is rejected
+NOTICE:  PASS: a referenced category cannot be deleted
+DO
+ table_name | rls_enabled
+------------+-------------
+ category   | t
+ products   | t
+(2 rows)
+
+ROLLBACK

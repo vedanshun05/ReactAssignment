@@ -11,3 +11,7 @@ Home opens /signup. Signup checks a trimmed name and email, an eight-character m
 ## A17 · Auth
 
 The form sends email and password to Supabase Auth. Signup includes the trimmed full_name in user metadata. A synchronous guard and disabled controls protect against overlapping submissions. Only a session opens the profile route. A confirmation-required response leaves the user on the form with instructions.
+
+## A18 · Protected profile
+
+The account icon opens /profile. The screen checks getSession on focus and redirects guests. getUser verifies the user with the server before any details appear. Only display fields reach the UI. Missing metadata falls back to Campus shopper. The client guard controls navigation, while table grants and row-level security enforce database access.

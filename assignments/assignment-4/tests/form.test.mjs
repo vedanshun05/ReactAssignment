@@ -12,3 +12,12 @@ test('signup validates name, email, length and exact confirmation', () => {
   assert.equal(validate({ ...form, signup: false, name: '', confirmation: '', password: value.trim() }), undefined);
   assert.ok(validate({ ...form, signup: false, password: '' }));
 });
+
+import { identity } from '../src/auth/identity.ts';
+
+test('missing or unexpected metadata and invalid creation dates are safe', () => {
+  assert.deepEqual(identity({ user_metadata: { full_name: {} } }), {
+    name: 'Campus shopper', initials: 'CS', joined: 'Date unavailable', email: 'Email unavailable',
+  });
+  assert.equal(identity({ user_metadata: { full_name: '  Test   Shopper  ' } }).initials, 'TS');
+});

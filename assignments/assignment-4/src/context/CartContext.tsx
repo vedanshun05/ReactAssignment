@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useState, type ReactNode } from 'react';
 
 import type { CartItem } from '@/types/cart';
 import type { Product } from '@/types/product';
@@ -19,10 +19,11 @@ const CartContext = createContext<Cart | null>(null);
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
+  const clearCart = useCallback(() => setCartItems([]), []);
   const value: Cart = {
     cartItems,
     removeFromCart: id => setCartItems(items => remove(items, id)),
-    clearCart: () => setCartItems([]),
+    clearCart,
     ...totals(cartItems),
     addToCart: product => setCartItems(items => add(items, product)),
     decrementQuantity: id => setCartItems(items => decrement(items, id)),

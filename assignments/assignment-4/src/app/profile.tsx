@@ -1,4 +1,4 @@
-import { router, Stack, useFocusEffect } from 'expo-router';
+import { router, Stack, useFocusEffect, useNavigation } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -16,10 +16,15 @@ const offline: Profile = { status: 'error', message: 'Could not verify your prof
 
 export default function ProfileScreen() {
   const [profile, setProfile] = useState<Profile>({ status: 'checking' });
+  const navigation = useNavigation();
+  const [leaving, setLeaving] = useState(false);
+  const [logoutError, setLogoutError] = useState(false);
   const [attempt, setAttempt] = useState(0);
 
   useFocusEffect(useCallback(() => {
     let active = true;
+    let unsubscribe: (() => void) | undefined;
+    setLogoutError(false);
     setProfile({ status: 'checking' });
 
     async function verify() {
@@ -31,6 +36,14 @@ export default function ProfileScreen() {
         return;
       }
       try {
+        const { data: listener } = client.auth.onAuthStateChange((event) => {
+          if (!active) return;
+          if (event === 'SIGNED_OUT' || event === 'SIGNED_IN' || event === 'USER_UPDATED') {
+            setProfile({ status: 'checking' });
+            setAttempt(value => value + 1);
+          }
+        });
+        unsubscribe = () => listener.subscription.unsubscribe();
         const session = await client.auth.getSession();
         if (!active) return;
         if (!session.error && !session.data.session) {
@@ -57,9 +70,27 @@ export default function ProfileScreen() {
     void verify();
     return () => {
       active = false;
+      unsubscribe?.();
       setProfile({ status: 'checking' });
     };
   }, [attempt]));
+
+  async function logout() {
+    if (leaving) return;
+    setLeaving(true);
+    setLogoutError(false);
+    try {
+      const { error } = await getSupabase().auth.signOut({ scope: 'local' });
+      if (error) throw error;
+      // The root SIGNED_OUT listener also clears the basket on session expiry.
+      setProfile({ status: 'checking' });
+      if (navigation.isFocused()) router.replace('/signup');
+    } catch {
+      setLogoutError(true);
+    } finally {
+      setLeaving(false);
+    }
+  }
 
   return (
     <SafeAreaView style={styles.screen} edges={['left', 'right', 'bottom']}>
@@ -84,6 +115,14 @@ export default function ProfileScreen() {
             <Pressable accessibilityRole="button" style={styles.action}
               onPress={() => profile.signIn ? router.replace('/signup') : setAttempt(value => value + 1)}>
               <Text style={styles.label}>{profile.signIn ? 'Sign In' : 'Retry'}</Text>
+            </Pressable>
+          </>
+        )}
+        {profile.status === 'verified' && (
+          <>
+            {logoutError && <Text accessibilityRole="alert" style={styles.error}>Could not sign out. Please try again.</Text>}
+            <Pressable disabled={leaving} accessibilityRole="button" style={styles.action} onPress={logout}>
+              <Text style={styles.label}>{leaving ? 'Signing out…' : 'Sign Out'}</Text>
             </Pressable>
           </>
         )}

@@ -15,3 +15,7 @@ The form sends email and password to Supabase Auth. Signup includes the trimmed 
 ## A18 · Protected profile
 
 The account icon opens /profile. The screen checks getSession on focus and redirects guests. getUser verifies the user with the server before any details appear. Only display fields reach the UI. Missing metadata falls back to Campus shopper. The client guard controls navigation, while table grants and row-level security enforce database access.
+
+## A19 · Session lifetime
+
+The SDK uses AsyncStorage on native and browser storage on web. The root listener starts native refresh on foreground and stops it in the background. The SDK manages the session. AsyncStorage is unencrypted classroom storage and needs further security work before production. A cold launch can restore a session but always starts a fresh in-memory basket. Sign Out ends only the current session. Signing out or changing accounts clears the basket. A failed logout offers another attempt.

@@ -15,7 +15,7 @@ export default function QuantityControl({ product }: { product: Product }) {
             onPress={() => decrementQuantity(product.id)} style={styles.button}>
             <Text style={styles.symbol}>−</Text>
           </Pressable>
-          <Text accessibilityLiveRegion="polite" style={styles.count}>{count}</Text>
+          <Text accessibilityLiveRegion="polite" adjustsFontSizeToFit numberOfLines={1} style={[styles.count, styles.units]}>{count}</Text>
         </>
       )}
       <Pressable accessibilityRole="button"
@@ -35,5 +35,6 @@ const styles = StyleSheet.create({
   button: { minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
   add: { flex: 1 },
   count: { color: colors.green, fontSize: 15, fontWeight: '800' },
+  units: { flexShrink: 1, textAlign: 'center' },
   symbol: { color: colors.green, fontSize: 23, fontWeight: '600' },
 });

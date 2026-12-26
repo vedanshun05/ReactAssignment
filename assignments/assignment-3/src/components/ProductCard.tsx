@@ -12,7 +12,7 @@ export default function ProductCard({ product }: ProductCardProps) {
   return (
     <View style={styles.card}>
       <View style={styles.imageFrame}>
-        <Image source={{ uri: product.image }} style={styles.image} />
+        <Image accessible={false} source={{ uri: product.image }} style={styles.image} />
       </View>
       <View style={styles.info}>
         <Text style={styles.name} numberOfLines={2}>{product.name}</Text>
@@ -45,7 +45,7 @@ const styles = StyleSheet.create({
   info: {
     flex: 1,
     gap: 5,
-    padding: 10,
+    padding: 8,
   },
   name: {
     color: colors.ink,

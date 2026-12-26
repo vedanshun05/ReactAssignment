@@ -41,3 +41,9 @@ test('line values, full row removal and independent counts', () => {
   assert.deepEqual(totals(items), { totalItems: 5, totalAmount: 235 });
   assert.deepEqual(totals(remove(items, '1')), { totalItems: 3, totalAmount: 75 });
 });
+
+test('fractional rupees are added as integer paise', () => {
+  const items = [{ product: { ...notebook, price: 0.10 }, count: 3 }];
+  assert.equal(lineAmount(items[0]), 0.30);
+  assert.equal(totals(items).totalAmount, 0.30);
+});

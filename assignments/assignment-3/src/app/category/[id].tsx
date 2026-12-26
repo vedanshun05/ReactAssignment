@@ -94,7 +94,6 @@ function CategoryDetails({ categoryId }: { categoryId: number | null }) {
     grid.push({ key: 'empty-column', product: null });
   }
 
-
   return (
     <SafeAreaView style={styles.screen} edges={['bottom', 'left', 'right']}>
       <Stack.Screen options={{ title: catalogue.status === 'ready' ? catalogue.category.name : 'Category' }} />
@@ -102,7 +101,7 @@ function CategoryDetails({ categoryId }: { categoryId: number | null }) {
         <FlatList
           data={grid}
           renderItem={({ item }) => (
-            <View style={styles.productCell}>
+            <View accessible={false} style={styles.productCell}>
               {item.product && <ProductCard product={item.product} />}
             </View>
           )}

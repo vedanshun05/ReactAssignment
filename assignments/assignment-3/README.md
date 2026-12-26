@@ -19,3 +19,11 @@ The provider derives units and value with reduce on every change. Prices are cou
 ## A14 · Review the cart
 
 The /cart FlatList keys rows by product ID and shares QuantityControl with the cards. removeFromCart removes one complete line. Clear Cart asks before clearCart empties the basket. Start Shopping returns to Home.
+
+## A15 · Shopping flow
+
+Home → category → View Cart → Back keeps the same provider. Start Shopping dismisses the cart to Home. Switching categories preserves every selected ID. The two-column list keeps its blank cell on odd rows. The bar occupies its own space so the last product can scroll above it.
+
+The robustness pass keeps all intermediate arithmetic in integer paise until display. The fractional-price test covers three ₹0.10 units, which yield ₹0.30. Narrow controls reserve 44 points for each press target. The catalogue still has independent failure, unknown category and empty states. Search previews input, and the cart stores the price at first add for the current session.
+
+[Milestone screenshots, demos and regression matrix on main](https://github.com/vedanshun05/ReactAssignment/tree/main/assignments/assignment-3/evidence)

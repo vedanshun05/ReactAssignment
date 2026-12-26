@@ -1,0 +1,12 @@
+PASS  Guest redirected to signup. Real signup displayed verified trimmed name, initials and matching synthetic email.
+PASS  Guest basket survived signup and Home navigation. Logout returned to signup. Empty basket on Home, protected deep link redirected.
+PASS  Returning sign-in and second logout worked.
+PASS  320px width: search preview, Clear, Explore/Home, odd grid and last product reachable above bar.
+PASS  Controlled two-row and empty product responses, aborted product fetch and malformed/unknown IDs all produced their respective states.
+PASS  Home Retry recovered after a failed request.
+PASS  Aborted Home request showed read error. Missing client key gave setup instructions.
+PASS  Delayed signup with a user but no session stayed on signup. One request, cleared password, confirmation notice.
+PASS  Wrong credentials and offline sign-in both showed errors without opening profile.
+PASS  Session reverified after reload. Controlled logout failure kept the profile and offered another attempt.
+PASS  Logout retry, Back, direct /profile and second account showed no previous identity.
+PASS  Simulated 401 from user verification hid protected identity.

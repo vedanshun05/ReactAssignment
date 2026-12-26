@@ -1,0 +1,1 @@
+PASS  Blocked blank name, malformed email, short and mismatched passwords. Masked input reset on switching modes. Sign-in passed local checks without confirmation.

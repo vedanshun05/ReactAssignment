@@ -1,0 +1,4 @@
+PASS anon category GET 5 rows, same-name PATCH denied HTTP 401 and original row unchanged.
+PASS anon products GET 15 rows, same-name PATCH denied HTTP 401 and original row unchanged.
+PASS authenticated category GET 5 rows, same-name PATCH denied HTTP 403 and original row unchanged.
+PASS authenticated products GET 15 rows, same-name PATCH denied HTTP 403 and original row unchanged.

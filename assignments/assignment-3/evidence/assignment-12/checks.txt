@@ -1,0 +1,1 @@
+PASS  ADD → 1 → 2 → 1 → ADD. Five rapid increases after re-adding produced 6, still 6 on return.

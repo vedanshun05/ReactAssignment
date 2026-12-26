@@ -1,0 +1,2 @@
+PASS  Invalid credentials stayed on form.
+PASS  New disposable signup returned a real session and opened the A17 placeholder.

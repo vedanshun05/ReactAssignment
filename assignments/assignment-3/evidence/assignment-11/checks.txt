@@ -1,0 +1,1 @@
+PASS  Empty counts → two notebooks → add snack in another category → notebook count still 2.

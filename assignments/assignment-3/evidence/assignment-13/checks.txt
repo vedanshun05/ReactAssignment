@@ -1,0 +1,1 @@
+PASS  ₹79 × 2 + ₹65 = ₹223.00. View Cart and Back retained 3 units. Decrement gave ₹144.00 on Home. Final removals hid the bar.

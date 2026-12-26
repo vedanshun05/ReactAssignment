@@ -1,0 +1,4 @@
+PASS  Guest redirected to signup. Real signup displayed verified trimmed name, initials and matching synthetic email.
+PASS  Session survived reload and getUser reverified the same identity.
+PASS  Guest basket survived signup and Home navigation. Logout returned to signup. Empty basket on Home, protected deep link redirected.
+PASS  Second signup displayed only the second profile.

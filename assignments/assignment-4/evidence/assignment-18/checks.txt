@@ -1,0 +1,2 @@
+PASS  Guest redirected to signup. Real signup displayed verified trimmed name, initials and matching synthetic email.
+PASS  Offline user lookup hid profile, Retry restored it.

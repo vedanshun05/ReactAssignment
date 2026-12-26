@@ -1,7 +1,7 @@
 import { router, Stack, useNavigation } from 'expo-router';
 import { useRef, useState } from 'react';
 import {
-  ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet,
+  ActivityIndicator, Pressable, ScrollView, StyleSheet,
   Text, TextInput, View, type TextInputProps,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -89,34 +89,32 @@ export default function SignupScreen() {
   return (
     <SafeAreaView edges={['left', 'right', 'bottom']} style={styles.screen}>
       <Stack.Screen options={{ title: 'Account', headerBackTitle: 'Back' }} />
-      <KeyboardAvoidingView style={styles.screen} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-        <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-          <Text style={styles.brand}>CampusStore</Text>
-          <Text accessibilityRole="header" style={styles.title}>{signup ? 'Create your account' : 'Welcome back'}</Text>
-          {signup && <Field editable={!pending} label="Full name" autoComplete="name" autoCapitalize="words" value={name} onChangeText={setName} />}
-          <Field editable={!pending} label="Email" autoComplete="email" keyboardType="email-address" value={email} onChangeText={setEmail} />
-          <Field editable={!pending} label="Password" autoComplete={signup ? 'new-password' : 'current-password'}
-            secureTextEntry value={password} onChangeText={setPassword} onSubmitEditing={signup ? undefined : submit} />
-          {signup && (
-            <Field editable={!pending} label="Confirm password" autoComplete="new-password" secureTextEntry
-              value={confirmation} onChangeText={setConfirmation} onSubmitEditing={submit} />
-          )}
-          {error && <Text accessibilityRole="alert" style={styles.error}>{error}</Text>}
-          {notice && <Text accessibilityLiveRegion="polite" style={styles.label}>{notice}</Text>}
-          <Pressable disabled={pending} accessibilityState={{ busy: pending }} accessibilityRole="button" style={styles.primary} onPress={submit}>
-            {pending ? <ActivityIndicator color={colors.surface} /> : <Text style={styles.primaryLabel}>{signup ? 'Create Account' : 'Sign In'}</Text>}
-          </Pressable>
-          <Pressable disabled={pending} accessibilityRole="button" style={styles.link} onPress={() => {
-            clearSensitiveFields();
-            setSignup(!signup);
-          }}>
-            <Text style={styles.label}>{signup ? 'Already registered? Sign in' : 'New here? Create an account'}</Text>
-          </Pressable>
-          <Pressable accessibilityRole="button" style={styles.link} onPress={() => router.dismissTo('/')}>
-            <Text style={styles.label}>Back to Home</Text>
-          </Pressable>
-        </ScrollView>
-      </KeyboardAvoidingView>
+      <ScrollView automaticallyAdjustKeyboardInsets contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+        <Text style={styles.brand}>CampusStore</Text>
+        <Text accessibilityRole="header" style={styles.title}>{signup ? 'Create your account' : 'Welcome back'}</Text>
+        {signup && <Field editable={!pending} label="Full name" autoComplete="name" autoCapitalize="words" value={name} onChangeText={setName} />}
+        <Field editable={!pending} label="Email" autoComplete="email" keyboardType="email-address" value={email} onChangeText={setEmail} />
+        <Field editable={!pending} label="Password" autoComplete={signup ? 'new-password' : 'current-password'}
+          secureTextEntry value={password} onChangeText={setPassword} onSubmitEditing={signup ? undefined : submit} />
+        {signup && (
+          <Field editable={!pending} label="Confirm password" autoComplete="new-password" secureTextEntry
+            value={confirmation} onChangeText={setConfirmation} onSubmitEditing={submit} />
+        )}
+        {error && <Text accessibilityRole="alert" style={styles.error}>{error}</Text>}
+        {notice && <Text accessibilityLiveRegion="polite" style={styles.label}>{notice}</Text>}
+        <Pressable disabled={pending} accessibilityState={{ busy: pending }} accessibilityRole="button" style={styles.primary} onPress={submit}>
+          {pending ? <ActivityIndicator color={colors.surface} /> : <Text style={styles.primaryLabel}>{signup ? 'Create Account' : 'Sign In'}</Text>}
+        </Pressable>
+        <Pressable disabled={pending} accessibilityRole="button" style={styles.link} onPress={() => {
+          clearSensitiveFields();
+          setSignup(!signup);
+        }}>
+          <Text style={styles.label}>{signup ? 'Already registered? Sign in' : 'New here? Create an account'}</Text>
+        </Pressable>
+        <Pressable accessibilityRole="button" style={styles.link} onPress={() => router.dismissTo('/')}>
+          <Text style={styles.label}>Back to Home</Text>
+        </Pressable>
+      </ScrollView>
     </SafeAreaView>
   );
 }

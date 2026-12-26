@@ -1,5 +1,5 @@
 import { router, Stack, useFocusEffect, useNavigation } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -17,6 +17,7 @@ const offline: Profile = { status: 'error', message: 'Could not verify your prof
 export default function ProfileScreen() {
   const [profile, setProfile] = useState<Profile>({ status: 'checking' });
   const navigation = useNavigation();
+  const logoutPending = useRef(false);
   const [leaving, setLeaving] = useState(false);
   const [logoutError, setLogoutError] = useState(false);
   const [attempt, setAttempt] = useState(0);
@@ -37,7 +38,7 @@ export default function ProfileScreen() {
       }
       try {
         const { data: listener } = client.auth.onAuthStateChange((event) => {
-          if (!active) return;
+          if (!active || (logoutPending.current && event === 'SIGNED_OUT')) return;
           if (event === 'SIGNED_OUT' || event === 'SIGNED_IN' || event === 'USER_UPDATED') {
             setProfile({ status: 'checking' });
             setAttempt(value => value + 1);
@@ -76,7 +77,8 @@ export default function ProfileScreen() {
   }, [attempt]));
 
   async function logout() {
-    if (leaving) return;
+    if (logoutPending.current) return;
+    logoutPending.current = true;
     setLeaving(true);
     setLogoutError(false);
     try {
@@ -88,6 +90,7 @@ export default function ProfileScreen() {
     } catch {
       setLogoutError(true);
     } finally {
+      logoutPending.current = false;
       setLeaving(false);
     }
   }

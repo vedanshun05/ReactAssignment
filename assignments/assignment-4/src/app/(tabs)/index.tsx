@@ -20,6 +20,7 @@ export default function HomeScreen() {
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState('');
   const [catalogue, setCatalogue] = useState<CatalogueState>({ status: 'loading' });
+  const [loadAttempt, setLoadAttempt] = useState(0);
   const trimmedSearch = searchQuery.trim();
 
   useEffect(() => {
@@ -52,7 +53,7 @@ export default function HomeScreen() {
 
     void loadCategories();
     return () => { active = false; };
-  }, []);
+  }, [loadAttempt]);
 
   function openCategory(category: Category) {
     router.push({ pathname: '/category/[id]', params: { id: category.id } });
@@ -124,9 +125,18 @@ export default function HomeScreen() {
             </View>
           )}
           {catalogue.status === 'error' && (
-            <Text accessibilityRole="alert" style={styles.intro}>
-              Could not load categories. {catalogue.message}
-            </Text>
+            <View>
+              <Text accessibilityRole="alert" style={styles.intro}>
+                Could not load categories. {catalogue.message}
+              </Text>
+              <Pressable accessibilityRole="button" style={styles.clearButton}
+                onPress={() => {
+                  setCatalogue({ status: 'loading' });
+                  setLoadAttempt(value => value + 1);
+                }}>
+                <Text style={styles.clearLabel}>Retry</Text>
+              </Pressable>
+            </View>
           )}
           {catalogue.status === 'ready' && (
             catalogue.categories.length === 0 ? (

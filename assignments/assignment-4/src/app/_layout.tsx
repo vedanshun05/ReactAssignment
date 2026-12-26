@@ -1,6 +1,5 @@
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-
 import { useEffect } from 'react';
 import { AppState, Platform } from 'react-native';
 

@@ -2,11 +2,12 @@ import { createContext, useContext, useState, type ReactNode } from 'react';
 
 import type { CartItem } from '@/types/cart';
 import type { Product } from '@/types/product';
-import { add } from './cart';
+import { add, decrement } from './cart';
 
 type Cart = {
   cartItems: CartItem[];
   addToCart: (product: Product) => void;
+  decrementQuantity: (productId: string) => void;
   getProductCount: (productId: string) => number;
 };
 
@@ -17,6 +18,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const value: Cart = {
     cartItems,
     addToCart: product => setCartItems(items => add(items, product)),
+    decrementQuantity: id => setCartItems(items => decrement(items, id)),
     getProductCount: id => cartItems.find(item => item.product.id === id)?.count ?? 0,
   };
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

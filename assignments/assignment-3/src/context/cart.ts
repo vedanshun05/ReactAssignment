@@ -6,3 +6,10 @@ export function add(items: CartItem[], product: Product): CartItem[] {
   if (!existing) return [...items, { product, count: 1 }];
   return items.map(item => item === existing ? { ...item, count: item.count + 1 } : item);
 }
+
+export function decrement(items: CartItem[], id: string): CartItem[] {
+  const match = items.find(item => item.product.id === id);
+  if (!match) return items;
+  if (match.count === 1) return items.filter(item => item !== match);
+  return items.map(item => item === match ? { ...item, count: item.count - 1 } : item);
+}

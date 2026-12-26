@@ -7,3 +7,7 @@ Use Node 22.14+ and run `npm ci` here. In an empty development Supabase project 
 ## A11 · Shared state
 
 The root CartProvider owns one CartItem[] across tabs and stack screens. Each row holds a Product and a selected count. Product.quantity describes one pack, such as 120 pages. addToCart creates a row or increments the existing one by string ID. getProductCount returns zero for absent IDs. Functional updates receive the latest array, so repeated presses compose. A full restart discards this in-memory state. No operation writes to Supabase.
+
+## A12 · Quantity controls
+
+QuantityControl reads the shared count each render. A zero count shows ADD. The plus button adds one, and decrementQuantity drops one unit, removes the last unit or ignores an unknown ID.

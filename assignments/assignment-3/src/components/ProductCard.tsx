@@ -1,5 +1,5 @@
-import { useCart } from '@/context/CartContext';
-import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import QuantityControl from './QuantityControl';
+import { Image, StyleSheet, Text, View } from 'react-native';
 
 import { colors } from '@/constants/theme';
 import type { Product } from '@/types/product';
@@ -9,7 +9,6 @@ type ProductCardProps = {
 };
 
 export default function ProductCard({ product }: ProductCardProps) {
-  const { addToCart, getProductCount } = useCart();
   return (
     <View style={styles.card}>
       <View style={styles.imageFrame}>
@@ -18,17 +17,8 @@ export default function ProductCard({ product }: ProductCardProps) {
       <View style={styles.info}>
         <Text style={styles.name} numberOfLines={2}>{product.name}</Text>
         <Text style={styles.quantity}>{product.quantity}</Text>
-        <Text style={styles.quantity}>In cart: {getProductCount(product.id)}</Text>
-        <View style={styles.footer}>
-          <Text style={styles.price}>₹{product.price}</Text>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={`Add ${product.name}`}
-            onPress={() => addToCart(product)}
-            style={({ pressed }) => [styles.addButton, pressed && styles.pressed]}>
-            <Text style={styles.addLabel}>ADD</Text>
-          </Pressable>
-        </View>
+        <Text style={styles.price}>₹{product.price.toFixed(2)}</Text>
+        <QuantityControl product={product} />
       </View>
     </View>
   );
@@ -68,34 +58,9 @@ const styles = StyleSheet.create({
     fontSize: 13,
     flex: 1,
   },
-  footer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    flexWrap: 'wrap',
-    gap: 5,
-    marginTop: 4,
-  },
   price: {
     color: colors.ink,
     fontSize: 16,
-    fontWeight: '800',
-  },
-  addButton: {
-    backgroundColor: colors.mint,
-    borderRadius: 10,
-    paddingHorizontal: 9,
-    minHeight: 44,
-    minWidth: 46,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  pressed: {
-    opacity: 0.7,
-  },
-  addLabel: {
-    color: colors.green,
-    fontSize: 12,
     fontWeight: '800',
   },
 });

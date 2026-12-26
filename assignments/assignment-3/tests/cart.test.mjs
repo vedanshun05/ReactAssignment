@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { add } from '../src/context/cart.ts';
+import { add, decrement } from '../src/context/cart.ts';
 
 const notebook = { id: '1', category_id: '9', name: 'Notebook', quantity: '120 pages', price: 50, image: '' };
 
@@ -11,4 +11,16 @@ test('identity is the ID, and adding never changes earlier snapshots', () => {
   assert.equal(first[0].count, 1);
   const next = add(twice, { ...notebook, id: '2' });
   assert.deepEqual(next.map(row => row.count), [2, 1]);
+});
+
+test('five quick adds, unknown ID, decrement and last removal', () => {
+  let items = add([], notebook);
+  for (let i = 0; i < 5; i++) items = add(items, notebook);
+  assert.equal(items[0].count, 6);
+  assert.equal(decrement(items, 'unknown'), items);
+  for (let i = 5; i >= 0; i--) {
+    items = decrement(items, notebook.id);
+    assert.equal(items[0]?.count ?? 0, i);
+  }
+  assert.deepEqual(items, []);
 });

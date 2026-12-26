@@ -1,5 +1,7 @@
 # CampusStore · Shared cart
 
+[Open the A15 source snapshot](https://github.com/vedanshun05/ReactAssignment/tree/assignment-15/assignments/assignment-3) · [Continue to the account app](../assignment-4/README.md)
+
 [Repository](https://github.com/vedanshun05/ReactAssignment) · [Course brief](https://github.com/mrinal1224/React-Native-2028/blob/main/assignments/3.md) · [Previous milestone](../assignment-2/README.md)
 
 Use Node 22.14+ and run `npm ci` here. In an empty development Supabase project run `database/schema.sql`, `database/seed.sql` and `database/permissions.sql` in order. Enable Data API access to public. Copy `.env.example` to `.env` and fill in the project URL and publishable key. Run `npm start` for Expo Go or `npm run web`. Use `npm test`, `npm run lint` and `npm run typecheck` to check changes.

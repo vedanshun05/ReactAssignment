@@ -69,6 +69,11 @@ export default function HomeScreen() {
             <Text accessibilityRole="header" style={styles.brand}>CampusStore</Text>
             <Text style={styles.location}>North Campus · Student Centre</Text>
           </View>
+          <Pressable accessibilityRole="button" accessibilityLabel="Account" style={styles.account}
+            onPress={() => router.push('/signup')}>
+            <View style={styles.head} />
+            <View style={styles.shoulders} />
+          </Pressable>
         </View>
 
         <View style={styles.hero}>
@@ -154,6 +159,15 @@ const styles = StyleSheet.create({
     paddingTop: 16,
     paddingBottom: 28,
     gap: 18,
+  },
+  account: {
+    width: 46, height: 46, borderRadius: 23, backgroundColor: colors.mint,
+    alignItems: 'center', justifyContent: 'center', gap: 2,
+  },
+  head: { width: 10, height: 10, borderRadius: 5, borderWidth: 2, borderColor: colors.green },
+  shoulders: {
+    width: 21, height: 10, borderTopLeftRadius: 12, borderTopRightRadius: 12,
+    borderWidth: 2, borderColor: colors.green,
   },
   brandRow: {
     flexDirection: 'row',

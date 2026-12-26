@@ -11,3 +11,7 @@ The root CartProvider owns one CartItem[] across tabs and stack screens. Each ro
 ## A12 · Quantity controls
 
 QuantityControl reads the shared count each render. A zero count shows ADD. The plus button adds one, and decrementQuantity drops one unit, removes the last unit or ignores an unknown ID.
+
+## A13 · Cart summary
+
+The provider derives units and value with reduce on every change. Prices are counted in paise. The reusable bar sits below the scrollable area on Home and category screens, above the tabs or bottom inset. It opens /cart and disappears when there are no rows.

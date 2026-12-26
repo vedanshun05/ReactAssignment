@@ -1,3 +1,4 @@
+import FloatingCartBar from '@/components/FloatingCartBar';
 import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
@@ -135,6 +136,7 @@ export default function HomeScreen() {
           )}
         </View>
       </ScrollView>
+      <FloatingCartBar />
     </SafeAreaView>
   );
 }

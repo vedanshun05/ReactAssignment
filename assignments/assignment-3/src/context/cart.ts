@@ -13,3 +13,13 @@ export function decrement(items: CartItem[], id: string): CartItem[] {
   if (match.count === 1) return items.filter(item => item !== match);
   return items.map(item => item === match ? { ...item, count: item.count - 1 } : item);
 }
+
+export function lineAmount({ product, count }: CartItem) {
+  return Math.round(product.price * 100) * count / 100;
+}
+
+export function totals(items: CartItem[]) {
+  const totalItems = items.reduce((sum, item) => sum + item.count, 0);
+  const paise = items.reduce((sum, item) => sum + Math.round(lineAmount(item) * 100), 0);
+  return { totalItems, totalAmount: paise / 100 };
+}

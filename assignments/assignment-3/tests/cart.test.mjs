@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { add, decrement } from '../src/context/cart.ts';
+import { add, decrement, totals } from '../src/context/cart.ts';
 
 const notebook = { id: '1', category_id: '9', name: 'Notebook', quantity: '120 pages', price: 50, image: '' };
 
@@ -23,4 +23,11 @@ test('five quick adds, unknown ID, decrement and last removal', () => {
     assert.equal(items[0]?.count ?? 0, i);
   }
   assert.deepEqual(items, []);
+});
+
+test('totals count units across rows and update after decrement', () => {
+  const items = add(add(add([], notebook), notebook), { ...notebook, id: '2', name: 'Pen', price: 30 });
+  assert.deepEqual(totals(items), { totalItems: 3, totalAmount: 130 });
+  assert.deepEqual(totals(decrement(items, '1')), { totalItems: 2, totalAmount: 80 });
+  assert.deepEqual(totals([]), { totalItems: 0, totalAmount: 0 });
 });

@@ -1,3 +1,4 @@
+import FloatingCartBar from '@/components/FloatingCartBar';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, FlatList, StyleSheet, Text, View } from 'react-native';
@@ -146,6 +147,7 @@ function CategoryDetails({ categoryId }: { categoryId: number | null }) {
           )}
         </View>
       )}
+      <FloatingCartBar />
     </SafeAreaView>
   );
 }

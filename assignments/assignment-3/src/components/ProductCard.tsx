@@ -1,3 +1,4 @@
+import { useCart } from '@/context/CartContext';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { colors } from '@/constants/theme';
@@ -5,10 +6,10 @@ import type { Product } from '@/types/product';
 
 type ProductCardProps = {
   product: Product;
-  onAdd: (product: Product) => void;
 };
 
-export default function ProductCard({ product, onAdd }: ProductCardProps) {
+export default function ProductCard({ product }: ProductCardProps) {
+  const { addToCart, getProductCount } = useCart();
   return (
     <View style={styles.card}>
       <View style={styles.imageFrame}>
@@ -17,12 +18,13 @@ export default function ProductCard({ product, onAdd }: ProductCardProps) {
       <View style={styles.info}>
         <Text style={styles.name} numberOfLines={2}>{product.name}</Text>
         <Text style={styles.quantity}>{product.quantity}</Text>
+        <Text style={styles.quantity}>In cart: {getProductCount(product.id)}</Text>
         <View style={styles.footer}>
           <Text style={styles.price}>₹{product.price}</Text>
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={`Add ${product.name}`}
-            onPress={() => onAdd(product)}
+            onPress={() => addToCart(product)}
             style={({ pressed }) => [styles.addButton, pressed && styles.pressed]}>
             <Text style={styles.addLabel}>ADD</Text>
           </Pressable>

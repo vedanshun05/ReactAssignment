@@ -1,3 +1,4 @@
+import { CartProvider } from '@/context/CartContext';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 
@@ -9,7 +10,7 @@ export const unstable_settings = {
 
 export default function RootLayout() {
   return (
-    <>
+    <CartProvider>
       <StatusBar style="dark" />
       <Stack
         screenOptions={{
@@ -20,6 +21,6 @@ export default function RootLayout() {
         }}>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
       </Stack>
-    </>
+    </CartProvider>
   );
 }

@@ -1,6 +1,6 @@
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Alert, FlatList, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, FlatList, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import ProductCard from '@/components/ProductCard';
@@ -93,9 +93,6 @@ function CategoryDetails({ categoryId }: { categoryId: number | null }) {
     grid.push({ key: 'empty-column', product: null });
   }
 
-  function handleAdd(product: Product) {
-    Alert.alert(product.name, 'Cart coming soon.');
-  }
 
   return (
     <SafeAreaView style={styles.screen} edges={['bottom', 'left', 'right']}>
@@ -105,7 +102,7 @@ function CategoryDetails({ categoryId }: { categoryId: number | null }) {
           data={grid}
           renderItem={({ item }) => (
             <View style={styles.productCell}>
-              {item.product && <ProductCard product={item.product} onAdd={handleAdd} />}
+              {item.product && <ProductCard product={item.product} />}
             </View>
           )}
           keyExtractor={(item) => item.key}

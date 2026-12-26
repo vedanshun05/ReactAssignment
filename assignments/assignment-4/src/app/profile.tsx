@@ -64,7 +64,7 @@ export default function ProfileScreen() {
         const status = error instanceof Error && 'status' in error ? error.status : undefined;
         setProfile(status === 401 || status === 403 || status === 400
           ? { status: 'error', message: 'Your session is no longer valid.', signIn: true }
-          : offline);
+          : attempt > 0 ? { status: 'error', message: 'Still unable to verify your profile. Try again when connected.' } : offline);
       }
     }
     void verify();

@@ -2,7 +2,7 @@ import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 
 import { useEffect } from 'react';
-import { AppState, Platform, type AppStateStatus } from 'react-native';
+import { AppState, Platform } from 'react-native';
 
 import { CartProvider, useCart } from '@/context/CartContext';
 import { getSupabase } from '../../utils/supabase';
@@ -29,7 +29,7 @@ function SessionLifecycle() {
       if (event === 'SIGNED_OUT' || (shopper && next !== shopper)) clearCart();
       shopper = next;
     });
-    const updateRefresh = (state: AppStateStatus) => {
+    const updateRefresh = (state: typeof AppState.currentState) => {
       if (state === 'active') void auth.startAutoRefresh();
       else void auth.stopAutoRefresh();
     };

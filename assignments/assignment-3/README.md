@@ -15,3 +15,7 @@ QuantityControl reads the shared count each render. A zero count shows ADD. The 
 ## A13 · Cart summary
 
 The provider derives units and value with reduce on every change. Prices are counted in paise. The reusable bar sits below the scrollable area on Home and category screens, above the tabs or bottom inset. It opens /cart and disappears when there are no rows.
+
+## A14 · Review the cart
+
+The /cart FlatList keys rows by product ID and shares QuantityControl with the cards. removeFromCart removes one complete line. Clear Cart asks before clearCart empties the basket. Start Shopping returns to Home.

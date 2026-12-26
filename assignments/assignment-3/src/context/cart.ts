@@ -10,7 +10,7 @@ export function add(items: CartItem[], product: Product): CartItem[] {
 export function decrement(items: CartItem[], id: string): CartItem[] {
   const match = items.find(item => item.product.id === id);
   if (!match) return items;
-  if (match.count === 1) return items.filter(item => item !== match);
+  if (match.count === 1) return remove(items, id);
   return items.map(item => item === match ? { ...item, count: item.count - 1 } : item);
 }
 
@@ -22,4 +22,8 @@ export function totals(items: CartItem[]) {
   const totalItems = items.reduce((sum, item) => sum + item.count, 0);
   const paise = items.reduce((sum, item) => sum + Math.round(lineAmount(item) * 100), 0);
   return { totalItems, totalAmount: paise / 100 };
+}
+
+export function remove(items: CartItem[], id: string) {
+  return items.filter(item => item.product.id !== id);
 }
